@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💌 Ek Khaas Paigham Aapke Liye</title>
+<title>💌 Ek Khaas Paigham</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:#07070c;color:#fff;min-height:100vh;overflow-x:hidden;text-align:center}
@@ -19,8 +19,6 @@ body{font-family:sans-serif;background:#07070c;color:#fff;min-height:100vh;overf
 .t-box b{font-size:17px;color:gold;display:block}
 .t-box span{font-size:10px;color:#ccc}
 .card{position:relative;background:rgba(24,24,38,0.88);border:2px solid gold;border-radius:24px;padding:26px 18px;box-shadow:0 15px 40px rgba(0,0,0,0.8);overflow:hidden;transition:0.4s}
-.card::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transform:skewX(-25deg);animation:shine 4s infinite}
-@keyframes shine{0%{left:-100%}45%,100%{left:200%}}
 .card.paper{background:#e8dcc5;color:#2c221e;border:4px solid #b89f7d}
 .card.paper .to,.card.paper .from{color:#8b0000}
 .card.paper .title{color:#3b281c;text-shadow:none}
@@ -36,7 +34,6 @@ body{font-family:sans-serif;background:#07070c;color:#fff;min-height:100vh;overf
 .btn-ed{background:linear-gradient(90deg,#ff007f,#7928ca)}
 .btn-gen{background:#0072ff}
 .btn-wa{background:#25D366;display:none}
-.btn-cp{background:#333;display:none}
 .editor{background:#12131c;border:1px solid #333;padding:18px;border-radius:18px;margin-top:14px;display:none;text-align:left}
 label{font-size:12px;color:#aaa;display:block;margin-bottom:4px}
 input,select,textarea{width:100%;padding:11px;margin-bottom:12px;border-radius:9px;border:1px solid #444;background:#090a0f;color:#fff;font-size:14px}
@@ -96,19 +93,13 @@ textarea{min-height:105px}
     <input type="text" id="inFrom" placeholder="Apna naam likhein...">
     <button class="btn btn-gen" onclick="makeUrl()">🚀 Cinematic Link Banayein</button>
     <button class="btn btn-wa" id="waBtn" onclick="goWA()">📲 WhatsApp Par Share Karein</button>
-    <button class="btn btn-cp" id="cpBtn" onclick="cpUrl()">📋 Link Copy Karein</button>
   </div>
 </div>
 
 <script>
 var finalUrl = window.location.href;
 var aud = document.getElementById('aud');
-var songs = new Array(
-  "https://mixkit.co",
-  "https://mixkit.co",
-  "https://mixkit.co"
-);
-var sIdx = 0;
+var songNum = 1;
 var defTxt = "To the most wonderful and the most important person in my life 🫀\n\nI wish that 2027 brings along endless happiness, success, and unforgettable moments for us.\n\nHappy New Year! 💕🫂";
 var tmr;
 
@@ -116,11 +107,10 @@ function typeTxt(txt) {
   clearInterval(tmr);
   var el = document.getElementById('dMsg');
   el.textContent = "";
-  var chars = Array.from(txt);
   var i = 0;
   tmr = setInterval(function() {
-    if (i < chars.length) {
-      el.textContent += chars.item(i);
+    if (i < txt.length) {
+      el.textContent += txt.charAt(i);
       i++;
     } else {
       clearInterval(tmr);
@@ -133,7 +123,7 @@ function openEnv() {
   aud.play().catch(function(){});
   var p = new URLSearchParams(window.location.search);
   typeTxt(p.get('m') || defTxt);
-  startAnim();
+  startHearts();
 }
 
 function togAud() {
@@ -143,8 +133,11 @@ function togAud() {
 }
 
 function chgSong() {
-  sIdx = (sIdx + 1) % songs.length;
-  aud.src = songs.item(sIdx);
+  songNum++;
+  if (songNum > 3) songNum = 1;
+  if (songNum === 1) aud.src = "https://mixkit.co";
+  if (songNum === 2) aud.src = "https://mixkit.co";
+  if (songNum === 3) aud.src = "https://mixkit.co";
   aud.play().catch(function(){});
   document.getElementById('mBtn').innerText = "🎵 Music: ON";
 }
@@ -192,3 +185,13 @@ function makeUrl() {
   if (to) q.set('to', to);
   if (from) q.set('from', from);
   q.set('m', msg);
+  if (photo) q.set('p', photo);
+  finalUrl = window.location.origin + window.location.pathname + '?' + q.toString();
+  window.history.pushState({}, '', finalUrl);
+  document.getElementById('waBtn').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  alert("✨ Cinematic Link Taiyar Hai!");
+}
+
+function goWA() {
+  var from = document.getElementById('dFrom').innerText;
