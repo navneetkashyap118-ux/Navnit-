@@ -3,69 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💌 Ek Khaas Paigham Aapke Liye</title>
+<title>💌 Ek Khaas Paigham</title>
 <style>
-@import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Poppins',sans-serif;background:#07070c;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
-.bg-aura{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,0,127,0.22),transparent 45%),radial-gradient(circle at 80% 80%,rgba(0,240,255,0.18),transparent 45%);z-index:0}
-#curtain{position:fixed;inset:0;background:radial-gradient(circle,#240b36,#07070c);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:20px}
-.env{font-size:90px;filter:drop-shadow(0 0 25px gold);animation:bob 1.6s infinite}
+body{font-family:sans-serif;background:#07070c;color:#fff;min-height:100vh;overflow-x:hidden;text-align:center}
+#curtain{position:fixed;inset:0;background:radial-gradient(circle,#240b36,#07070c);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:20px}
+.env{font-size:90px;animation:bob 1.5s infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 #canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
 .wrap{position:relative;z-index:2;max-width:450px;margin:0 auto;padding:18px 14px 60px}
 .top-bar{display:flex;justify-content:space-between;margin-bottom:14px}
-.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer}
+.pill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer}
 .timer{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
-.t-box{background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.4);border-radius:10px;padding:6px 10px;min-width:60px;text-align:center}
+.t-box{background:rgba(255,215,0,0.12);border:1px solid gold;border-radius:10px;padding:6px 10px;min-width:62px}
 .t-box b{font-size:17px;color:gold;display:block}
 .t-box span{font-size:10px;color:#ccc}
-.card{position:relative;background:rgba(22,22,34,0.75);backdrop-filter:blur(16px);border:2px solid rgba(255,215,0,0.6);border-radius:26px;padding:28px 18px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,0.8);overflow:hidden;transition:0.4s}
-.card::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);transform:skewX(-25deg);animation:shine 4.5s infinite}
-@keyframes shine{0%{left:-100%}45%,100%{left:200%}}
+.card{position:relative;background:rgba(24,24,38,0.85);border:2px solid gold;border-radius:24px;padding:26px 18px;box-shadow:0 15px 40px rgba(0,0,0,0.8);overflow:hidden;transition:0.4s}
 .card.paper{background:#e8dcc5;color:#2c221e;border:4px solid #b89f7d}
-.card.paper .to{color:#8b0000}
+.card.paper .to,.card.paper .from{color:#8b0000}
 .card.paper .title{color:#3b281c;text-shadow:none}
 .card.paper .msg{background:rgba(0,0,0,0.06);color:#2c221e;border-left:3px solid #8b0000}
-.card.paper .from{color:#8b0000}
 .p-ring{width:130px;height:130px;margin:0 auto 14px;border-radius:50%;padding:4px;background:linear-gradient(45deg,#ff007f,gold,#00f0ff);display:none}
-.p-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #07070c}
-.badge{display:inline-block;background:linear-gradient(90deg,#ff007f,#ff8c00);color:#fff;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:10px}
-.to{font-size:21px;font-weight:600;color:gold;margin-bottom:4px}
-.title{font-family:'Dancing Script',cursive;font-size:44px;line-height:1.1;margin:6px 0 14px;color:#fff;text-shadow:0 0 12px rgba(255,215,0,0.6)}
-.msg{background:rgba(0,0,0,0.35);padding:16px 14px;border-radius:14px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word;border-left:3px solid #ff007f;min-height:85px}
-.from{margin-top:16px;font-size:18px;font-family:'Cinzel',serif;color:#00f0ff}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px;color:#fff}
+.p-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.badge{display:inline-block;background:linear-gradient(90deg,#ff007f,#ff8c00);color:#fff;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:10px}
+.to{font-size:21px;font-weight:bold;color:gold;margin-bottom:4px}
+.title{font-family:cursive;font-size:36px;margin:6px 0 14px;color:#fff;text-shadow:0 0 12px rgba(255,215,0,0.7)}
+.msg{background:rgba(0,0,0,0.4);padding:16px 14px;border-radius:14px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;border-left:3px solid #ff007f;min-height:85px}
+.from{margin-top:16px;font-size:18px;font-weight:bold;color:#00f0ff}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:14px;color:#fff}
 .btn-ed{background:linear-gradient(90deg,#ff007f,#7928ca)}
-.btn-gen{background:linear-gradient(90deg,#00c6ff,#0072ff)}
+.btn-gen{background:#0072ff}
 .btn-wa{background:#25D366;display:none}
-.btn-cp{background:#2a2d3d;display:none}
-.editor{background:#12131c;border:1px solid #2a2d3d;padding:18px;border-radius:18px;margin-top:14px;display:none;text-align:left}
+.btn-cp{background:#333;display:none}
+.editor{background:#12131c;border:1px solid #333;padding:18px;border-radius:18px;margin-top:14px;display:none;text-align:left}
 label{font-size:12px;color:#aaa;display:block;margin-bottom:4px}
-input,select,textarea{width:100%;padding:11px;margin-bottom:12px;border-radius:9px;border:1px solid #333;background:#090a0f;color:#fff;font-family:inherit;font-size:14px}
+input,select,textarea{width:100%;padding:11px;margin-bottom:12px;border-radius:9px;border:1px solid #444;background:#090a0f;color:#fff;font-size:14px}
 textarea{min-height:105px}
 </style>
 </head>
 <body>
-<div class="bg-aura"></div>
+
 <div id="curtain" onclick="openEnv()">
   <div class="env">💌</div>
-  <h2 style="color:gold;margin-top:15px;font-family:'Cinzel',serif">Aapke Liye Ek Khaas Paigham</h2>
+  <h2 style="color:gold;margin-top:15px">Aapke Liye Ek Khaas Paigham</h2>
   <p style="color:#ccc;font-size:13px;margin-top:6px">✨ Touch Karke Lifafa Kholein ✨</p>
 </div>
+
 <audio id="aud" loop src="https://mixkit.co"></audio>
 <canvas id="canvas"></canvas>
+
 <div class="wrap">
   <div class="top-bar">
     <button class="pill" onclick="togAud()" id="mBtn">🎵 Music: ON</button>
     <button class="pill" onclick="chgSong()">🔄 Song Badlein</button>
   </div>
+
   <div class="timer">
     <div class="t-box"><b id="td">00</b><span>Days</span></div>
     <div class="t-box"><b id="th">00</b><span>Hours</span></div>
     <div class="t-box"><b id="tm">00</b><span>Mins</span></div>
     <div class="t-box"><b id="ts">00</b><span>Secs</span></div>
   </div>
+
   <div class="card" id="mCard">
     <div class="badge" id="dBadge">✨ Special Edition 2027 ✨</div>
     <div class="p-ring" id="pRing"><img id="dPhoto" src=""></div>
@@ -74,7 +73,9 @@ textarea{min-height:105px}
     <div class="msg" id="dMsg"></div>
     <div class="from" id="dFrom">- Aapka Apna</div>
   </div>
+
   <button class="btn btn-ed" onclick="togEd()">✍️ Apna Naam, Photo & Style Badlein</button>
+
   <div class="editor" id="edBox">
     <label>Card Style Chunein:</label>
     <select id="inTheme">
@@ -84,11 +85,11 @@ textarea{min-height:105px}
       <option value="love">💖 Dil Se / Romantic Paigham</option>
     </select>
     <label>Jisko Bhejna Hai Unka Naam:</label>
-    <input type="text" id="inTo" placeholder="Jaise: My Love, Priya, Rahul...">
+    <input type="text" id="inTo" placeholder="Naam likhein...">
     <label>Photo Ka Link (Optional):</label>
-    <input type="text" id="inPhoto" placeholder="Photo ka direct link paste karein...">
+    <input type="text" id="inPhoto" placeholder="Photo link paste karein...">
     <label>Apna Message / Shayari (Kitna bhi bada likhein):</label>
-    <textarea id="inMsg" placeholder="Yahan apna message likhein..."></textarea>
+    <textarea id="inMsg" placeholder="Message likhein..."></textarea>
     <label>Aapka Naam:</label>
     <input type="text" id="inFrom" placeholder="Apna naam likhein...">
     <button class="btn btn-gen" onclick="makeUrl()">🚀 Cinematic Link Banayein</button>
@@ -96,6 +97,7 @@ textarea{min-height:105px}
     <button class="btn btn-cp" id="cpBtn" onclick="cpUrl()">📋 Link Copy Karein</button>
   </div>
 </div>
+
 <script>
 var finalUrl = window.location.href;
 var aud = document.getElementById('aud');
@@ -111,11 +113,12 @@ var tmr;
 function typeTxt(txt) {
   clearInterval(tmr);
   var el = document.getElementById('dMsg');
-  el.innerText = "";
+  el.textContent = "";
+  var chars = Array.from(txt);
   var i = 0;
   tmr = setInterval(function() {
-    if (i < txt.length) {
-      el.textContent += txt.charAt(i);
+    if (i < chars.length) {
+      el.textContent += chars[i];
       i++;
     } else {
       clearInterval(tmr);
@@ -140,7 +143,7 @@ function togAud() {
 function chgSong() {
   sIdx = (sIdx + 1) % songs.length;
   aud.src = songs[sIdx];
-  aud.play();
+  aud.play().catch(function(){});
   document.getElementById('mBtn').innerText = "🎵 Music: ON";
 }
 
@@ -155,20 +158,10 @@ function setCardStyle(t) {
   var ti = document.getElementById('dTitle');
   var ba = document.getElementById('dBadge');
   c.classList.remove('paper');
-  if (t === 'paper') {
-    c.classList.add('paper');
-    ti.innerText = "Happy New Year 2027";
-    ba.innerText = "📜 Special Note";
-  } else if (t === 'bd') {
-    ti.innerText = "Happy Birthday 🎂";
-    ba.innerText = "🎈 Janamdin Mubarak 🎈";
-  } else if (t === 'love') {
-    ti.innerText = "You Are My World ❤️";
-    ba.innerText = "💖 Dil Se Paigham 💖";
-  } else {
-    ti.innerText = "Happy New Year 2027";
-    ba.innerText = "✨ Special Edition 2027 ✨";
-  }
+  if (t === 'paper') { c.classList.add('paper'); ti.innerText = "Happy New Year 2027"; ba.innerText = "📜 Special Note"; }
+  else if (t === 'bd') { ti.innerText = "Happy Birthday 🎂"; ba.innerText = "🎈 Janamdin Mubarak 🎈"; }
+  else if (t === 'love') { ti.innerText = "You Are My World ❤️"; ba.innerText = "💖 Dil Se Paigham 💖"; }
+  else { ti.innerText = "Happy New Year 2027"; ba.innerText = "✨ Special Edition 2027 ✨"; }
 }
 
 window.onload = function() {
@@ -184,3 +177,22 @@ function makeUrl() {
   var t = document.getElementById('inTheme').value;
   var to = document.getElementById('inTo').value.trim();
   var from = document.getElementById('inFrom').value.trim();
+  var msg = document.getElementById('inMsg').value.trim() || defTxt;
+  var photo = document.getElementById('inPhoto').value.trim();
+  setCardStyle(t);
+  if (to) document.getElementById('dTo').innerText = "Dear " + to + ",";
+  if (from) document.getElementById('dFrom').innerText = "- " + from;
+  typeTxt(msg);
+  if (photo) { document.getElementById('dPhoto').src = photo; document.getElementById('pRing').style.display = 'block'; }
+  else { document.getElementById('pRing').style.display = 'none'; }
+  var q = new URLSearchParams();
+  q.set('t', t);
+  if (to) q.set('to', to);
+  if (from) q.set('from', from);
+  q.set('m', msg);
+  if (photo) q.set('p', photo);
+  finalUrl = window.location.href.split('?')[0] + '?' + q.toString();
+  window.history.pushState({}, '', finalUrl);
+  document.getElementById('waBtn').style.display = 'block';
+  document.getElementById('cpBtn').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
