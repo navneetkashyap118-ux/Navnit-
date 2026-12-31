@@ -1,144 +1,164 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎁 Ek Khaas Surprise Aapke Liye!</title>
-    <style>
-        @import url('https://googleapis.com');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Poppins', sans-serif; background: #090a0f; color: #fff; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-        #curtain { position: fixed; inset: 0; background: radial-gradient(circle at center, #2b1055, #090a0f); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; transition: opacity 0.8s ease, visibility 0.8s; cursor: pointer; }
-        .gift-box { font-size: 95px; animation: bounceGift 1.5s infinite; filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8)); }
-        .tap-text { margin-top: 20px; font-size: 20px; font-weight: 600; color: #ffd700; animation: pulseText 1.5s infinite; }
-        #canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-        .container { position: relative; z-index: 2; width: 100%; max-width: 480px; padding: 20px 15px 60px; display: flex; flex-direction: column; align-items: center; }
-        .music-btn { position: fixed; top: 15px; right: 15px; z-index: 100; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 45px; height: 45px; border-radius: 50%; font-size: 20px; cursor: pointer; }
-        .spin { animation: spin 4s linear infinite; }
-        .wish-card { width: 100%; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px); border: 2px solid rgba(255, 215, 0, 0.5); border-radius: 25px; padding: 30px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); margin-top: 25px; }
-        .photo-frame { width: 140px; height: 140px; margin: 0 auto 15px; border-radius: 50%; padding: 5px; background: linear-gradient(45deg, #ff007f, #ffd700, #00f0ff); display: none; }
-        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #090a0f; }
-        .occasion-badge { display: inline-block; background: linear-gradient(90deg, #ff007f, #ff8c00); padding: 5px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
-        .to-name { font-size: 26px; font-weight: 800; color: #ffd700; margin-bottom: 5px; }
-        .main-heading { font-family: 'Great Vibes', cursive; font-size: 46px; background: linear-gradient(to right, #fff, #ffd700, #ff7eb3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; margin: 10px 0; }
-        .message-box { background: rgba(0, 0, 0, 0.4); border-radius: 15px; padding: 18px; font-size: 16px; line-height: 1.6; color: #f1f1f1; white-space: pre-wrap; word-wrap: break-word; margin: 15px 0; border-left: 4px solid #ff007f; }
-        .from-box { margin-top: 15px; font-size: 16px; color: #ccc; }
-        .from-box span { display: block; font-size: 22px; font-weight: 800; color: #00f0ff; }
-        .create-toggle-btn { margin-top: 25px; background: linear-gradient(90deg, #ff007f, #7928ca); color: white; border: none; padding: 14px 28px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; }
-        .editor-panel { width: 100%; background: #161822; border: 1px solid #2d3142; border-radius: 20px; padding: 20px; margin-top: 20px; display: none; text-align: left; }
-        .editor-panel h3 { text-align: center; color: #ffd700; margin-bottom: 15px; font-size: 18px; }
-        label { display: block; font-size: 13px; color: #aaa; margin-bottom: 5px; }
-        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 10px; border: 1px solid #333; background: #0d0e14; color: #fff; font-family: inherit; font-size: 14px; }
-        textarea { min-height: 100px; resize: vertical; }
-        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
-        .btn-generate { background: linear-gradient(90deg, #00c6ff, #0072ff); color: #fff; }
-        .btn-whatsapp { background: #25D366; color: #fff; display: none; }
-        .btn-copy { background: #333; color: #fff; display: none; }
-        @keyframes bounceGift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.08); } }
-        @keyframes pulseText { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Special Surprise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#090a0f;color:#fff;text-align:center;min-height:100vh;overflow-x:hidden}
+#curtain{position:fixed;inset:0;background:radial-gradient(circle,#2b1055,#090a0f);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.gift{font-size:90px;animation:bounce 1.2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+#canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+.box{position:relative;z-index:2;max-width:450px;margin:20px auto;padding:15px}
+.card{background:rgba(255,255,255,0.1);border:2px solid gold;border-radius:20px;padding:25px 15px;box-shadow:0 0 25px rgba(255,215,0,0.3)}
+.photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #ff007f;margin:0 auto 12px;display:none}
+.badge{background:#ff007f;padding:4px 14px;border-radius:15px;font-size:12px;display:inline-block;margin-bottom:10px}
+.to{font-size:24px;color:gold;font-weight:bold}
+.title{font-size:34px;font-weight:bold;margin:10px 0;color:#fff;text-shadow:0 0 10px #ff007f}
+.msg{background:rgba(0,0,0,0.4);padding:15px;border-radius:12px;font-size:16px;line-height:1.5;white-space:pre-wrap;margin:12px 0;border-left:4px solid gold}
+.from{font-size:18px;color:#00f0ff;font-weight:bold;margin-top:10px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px;color:#fff}
+.btn-edit{background:linear-gradient(90deg,#ff007f,#7928ca)}
+.btn-gen{background:#0072ff}
+.btn-wa{background:#25D366;display:none}
+.editor{background:#161822;padding:18px;border-radius:15px;margin-top:15px;display:none;text-align:left}
+input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #444;background:#0d0e14;color:#fff;font-size:14px}
+textarea{min-height:90px}
+.music-btn{position:fixed;top:12px;right:12px;z-index:100;background:#ff007f;border:none;color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px}
+</style>
 </head>
 <body>
 
-    <div id="curtain" onclick="openSurprise()">
-        <div class="gift-box">🎁</div>
-        <div class="tap-text">✨ Touch Karke Surprise Kholein ✨</div>
-        <p style="color:#aaa; font-size:13px; margin-top:8px;">(Sound On Rakhein 🔊)</p>
-    </div>
+<div id="curtain" onclick="openGift()">
+  <div class="gift">🎁</div>
+  <h2 style="color:gold;margin-top:15px">✨ Touch Karke Surprise Kholein ✨</h2>
+  <p style="color:#ccc;font-size:13px;margin-top:6px">(Sound On Rakhein 🔊)</p>
+</div>
 
-    <audio id="bgMusic" loop>
-        <source src="https://mixkit.co" type="audio/mpeg">
-    </audio>
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
-    <canvas id="canvas"></canvas>
+<audio id="song" loop src="https://mixkit.co"></audio>
+<button class="music-btn" onclick="toggleSong()">🎵</button>
+<canvas id="canvas"></canvas>
 
-    <div class="container">
-        <div class="wish-card">
-            <div class="occasion-badge" id="displayBadge">✨ Special Wish ✨</div>
-            <div class="photo-frame" id="photoContainer"><img id="displayPhoto" src="" alt="Photo"></div>
-            <div class="to-name" id="displayTo">Dear Friend,</div>
-            <div class="main-heading" id="displayTitle">Happy New Year</div>
-            <div class="message-box" id="displayMsg">Naya saal aapke jeevan mein dher saari khushiyan, kamyabi aur pyaar lekar aaye. Aap hamesha muskurate rahein!</div>
-            <div class="from-box">Dil Se Shubhkamnayein:<span id="displayFrom">Aapka Dost</span></div>
-        </div>
+<div class="box">
+  <div class="card">
+    <div class="badge" id="dBadge">✨ Special Wish ✨</div>
+    <img id="dPhoto" class="photo" src="">
+    <div class="to" id="dTo">Dear Friend,</div>
+    <div class="title" id="dTitle">🎉 Happy New Year 🎉</div>
+    <div class="msg" id="dMsg">Naya saal aapke jeevan mein dher saari khushiyan, kamyabi aur pyaar lekar aaye!</div>
+    <div class="from" id="dFrom">- Aapka Dost</div>
+  </div>
 
-        <button class="create-toggle-btn" onclick="toggleEditor()">✍️ Apna Naam & Photo Daal Kar Banayein</button>
+  <button class="btn btn-edit" onclick="showEdit()">✍️ Apna Naam & Photo Daal Kar Banayein</button>
 
-        <div class="editor-panel" id="editorPanel">
-            <h3>🎨 Apna Card Customize Karein</h3>
-            <label>Kya Wish Karna Hai?</label>
-            <select id="inputTheme">
-                <option value="ny">🎉 Happy New Year</option>
-                <option value="bd">🎂 Happy Birthday</option>
-                <option value="sp">💖 Special Surprise / Love</option>
-            </select>
-            <label>Jisko Bhejna Hai Unka Naam:</label>
-            <input type="text" id="inputTo" placeholder="Jaise: Rahul, Priya, Mom...">
-            <label>Photo Ka Link (Optional):</label>
-            <input type="text" id="inputPhoto" placeholder="Photo ka direct link paste karein...">
-            <label>Apna Message / Shayari (Kitna Bhi Bada Likhein):</label>
-            <textarea id="inputMsg" placeholder="Yahan apna lamba ya chhota message likhein..."></textarea>
-            <label>Aapka Naam:</label>
-            <input type="text" id="inputFrom" placeholder="Apna naam likhein...">
-            <button class="action-btn btn-generate" onclick="generateLink()">🚀 Magic Link Banayein</button>
-            <button class="action-btn btn-whatsapp" id="waBtn" onclick="shareWhatsApp()">📲 WhatsApp Par Share Karein</button>
-            <button class="action-btn btn-copy" id="copyBtn" onclick="copyLink()">📋 Link Copy Karein</button>
-        </div>
-    </div>
+  <div class="editor" id="edBox">
+    <label>Kya Wish Karna Hai?</label>
+    <select id="inTheme">
+      <option value="ny">🎉 Happy New Year</option>
+      <option value="bd">🎂 Happy Birthday</option>
+      <option value="sp">💖 Special Surprise</option>
+    </select>
+    <label>Jisko Bhejna Hai Unka Naam:</label>
+    <input type="text" id="inTo" placeholder="Naam likhein...">
+    <label>Photo Ka Link (Optional):</label>
+    <input type="text" id="inPhoto" placeholder="Photo link paste karein...">
+    <label>Apna Message (Kitna bhi bada likhein):</label>
+    <textarea id="inMsg" placeholder="Message likhein..."></textarea>
+    <label>Aapka Naam:</label>
+    <input type="text" id="inFrom" placeholder="Apna naam likhein...">
+    <button class="btn btn-gen" onclick="makeLink()">🚀 Magic Link Banayein</button>
+    <button class="btn btn-wa" id="waBtn" onclick="sendWA()">📲 WhatsApp Par Share Karein</button>
+  </div>
+</div>
 
-    <script>
-        var finalUrl = window.location.href;
-        var isPlaying = false;
+<script>
+var link = window.location.href;
+var song = document.getElementById('song');
 
-        function openSurprise() {
-            var curtain = document.getElementById('curtain');
-            curtain.style.opacity = '0';
-            setTimeout(function() { curtain.style.display = 'none'; }, 800);
-            var music = document.getElementById('bgMusic');
-            var musicBtn = document.getElementById('musicBtn');
-            if (music) {
-                music.play().then(function() {
-                    isPlaying = true;
-                    musicBtn.classList.add('spin');
-                }).catch(function(e) {});
-            }
-            startFireworks();
-        }
+function openGift() {
+  document.getElementById('curtain').style.display = 'none';
+  song.play().catch(function(){});
+  fireworks();
+}
 
-        function toggleMusic() {
-            var music = document.getElementById('bgMusic');
-            var musicBtn = document.getElementById('musicBtn');
-            if (isPlaying) {
-                music.pause();
-                musicBtn.classList.remove('spin');
-                isPlaying = false;
-            } else {
-                music.play();
-                musicBtn.classList.add('spin');
-                isPlaying = true;
-            }
-        }
+function toggleSong() {
+  if (song.paused) song.play(); else song.pause();
+}
 
-        function toggleEditor() {
-            var panel = document.getElementById('editorPanel');
-            if (panel.style.display === 'block') {
-                panel.style.display = 'none';
-            } else {
-                panel.style.display = 'block';
-                panel.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
+function showEdit() {
+  var b = document.getElementById('edBox');
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
 
-        window.onload = function() {
-            var params = new URLSearchParams(window.location.search);
-            var theme = params.get('t');
-            var to = params.get('to');
-            var from = params.get('from');
-            var msg = params.get('m');
-            var photo = params.get('p');
+function setTheme(t) {
+  var title = document.getElementById('dTitle');
+  var badge = document.getElementById('dBadge');
+  if (t === 'bd') { title.innerText = "🎂 Happy Birthday 🎈"; badge.innerText = "Janamdin Mubarak"; }
+  else if (t === 'sp') { title.innerText = "❤️ You Are Special ❤️"; badge.innerText = "Dil Se Paigham"; }
+  else { title.innerText = "🎉 Happy New Year 🎉"; badge.innerText = "Nav Varsh Ki Shubhkamnayein"; }
+}
 
-            if (theme) { document.getElementById('inputTheme').value = theme; applyTheme(theme); }
-            if (to) { document.getElementById('displayTo').innerText = "Dear " + to + ","; document.getElementById('inputTo').value = to; }
-            if (from) { document.getElementById('displayFrom').innerText = from; document.getElementById('inputFrom').value = from; }
-            if (msg) { document.getElementById('displayMsg').innerText = msg; document.getElementById('inputMsg').value = msg; }
+window.onload = function() {
+  var p = new URLSearchParams(window.location.search);
+  if (p.get('t')) { document.getElementById('inTheme').value = p.get('t'); setTheme(p.get('t')); }
+  if (p.get('to')) { document.getElementById('dTo').innerText = "Dear " + p.get('to') + ","; document.getElementById('inTo').value = p.get('to'); }
+  if (p.get('from')) { document.getElementById('dFrom').innerText = "- " + p.get('from'); document.getElementById('inFrom').value = p.get('from'); }
+  if (p.get('m')) { document.getElementById('dMsg').innerText = p.get('m'); document.getElementById('inMsg').value = p.get('m'); }
+  if (p.get('p')) { var img = document.getElementById('dPhoto'); img.src = p.get('p'); img.style.display = 'block'; document.getElementById('inPhoto').value = p.get('p'); }
+};
+
+function makeLink() {
+  var t = document.getElementById('inTheme').value;
+  var to = document.getElementById('inTo').value.trim();
+  var from = document.getElementById('inFrom').value.trim();
+  var msg = document.getElementById('inMsg').value.trim();
+  var photo = document.getElementById('inPhoto').value.trim();
+  setTheme(t);
+  if (to) document.getElementById('dTo').innerText = "Dear " + to + ",";
+  if (from) document.getElementById('dFrom').innerText = "- " + from;
+  if (msg) document.getElementById('dMsg').innerText = msg;
+  var img = document.getElementById('dPhoto');
+  if (photo) { img.src = photo; img.style.display = 'block'; } else { img.style.display = 'none'; }
+  var q = new URLSearchParams();
+  q.set('t', t);
+  if (to) q.set('to', to);
+  if (from) q.set('from', from);
+  if (msg) q.set('m', msg);
+  if (photo) q.set('p', photo);
+  link = window.location.href.split('?')[0] + '?' + q.toString();
+  window.history.pushState({}, '', link);
+  document.getElementById('waBtn').style.display = 'block';
+  alert("Link Taiyar Hai! Ab WhatsApp button dabaye.");
+}
+
+function sendWA() {
+  var from = document.getElementById('dFrom').innerText;
+  var txt = "🎁 *" + from + "* ne aapke liye ek special surprise bheja hai! 😍\nNeeche link par touch karke dekhein 👇\n\n" + link;
+  window.open("https://whatsapp.com" + encodeURIComponent(txt), '_blank');
+}
+
+function fireworks() {
+  var c = document.getElementById('canvas'), ctx = c.getContext('2d'), pts = [];
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  setInterval(function() {
+    var x = Math.random() * c.width, y = Math.random() * (c.height / 2);
+    var col = ['#ff007f', '#ffd700', '#00f0ff', '#00ff88'][Math.floor(Math.random() * 4)];
+    for (var i = 0; i < 30; i++) pts.push({x:x, y:y, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6, a:1, c:col});
+  }, 800);
+  function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (var i = pts.length - 1; i >= 0; i--) {
+      var p = pts[i]; p.x += p.vx; p.y += p.vy; p.a -= 0.02;
+      ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 6.28); ctx.fill();
+      if (p.a <= 0) pts.splice(i, 1);
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
